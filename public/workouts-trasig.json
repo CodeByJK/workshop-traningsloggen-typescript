@@ -1,0 +1,8 @@
+[
+  { "id": "w1", "type": "run", "minutes": 30, "date": "2026-12-01" },
+  { "id": "w2", "type": "strength", "minutes": "45", "date": "2026-12-02" },
+  { "id": "w3", "type": "yoga", "minutes": 20, "date": "2026-12-03" },
+  { "id": "w4", "type": "swim", "minutes": 40, "date": "2026-12-05" },
+  { "id": "w5", "type": "run", "minutes": 25 },
+  { "id": "w6", "type": "strength", "minutes": 50, "date": "2026-12-07" }
+]

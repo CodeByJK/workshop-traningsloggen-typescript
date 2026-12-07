@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Träningsloggen</title>
+  </head>
+  <body>
+    <main id="app">
+      <h1>Träningsloggen</h1>
+
+      <form id="workout-form">
+        <label>
+          Typ
+          <select id="type" name="type">
+            <option value="run">Löpning</option>
+            <option value="strength">Styrka</option>
+            <option value="yoga">Yoga</option>
+          </select>
+        </label>
+        <label>
+          Minuter
+          <input id="minutes" name="minutes" type="number" min="1" required />
+        </label>
+        <label>
+          Datum
+          <input id="date" name="date" type="date" required />
+        </label>
+        <button type="submit">Lägg till</button>
+      </form>
+
+      <label class="filter">
+        Visa
+        <select id="filter">
+          <option value="all">Alla</option>
+          <option value="run">Löpning</option>
+          <option value="strength">Styrka</option>
+          <option value="yoga">Yoga</option>
+        </select>
+      </label>
+
+      <p id="status"></p>
+      <p id="summary"></p>
+      <ul id="workout-list"></ul>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
