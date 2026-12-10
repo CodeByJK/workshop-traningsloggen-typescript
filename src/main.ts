@@ -10,6 +10,9 @@ import {
   totalMinutes,
 } from './workouts.ts';
 import { renderSummary, renderWorkout } from './render.ts';
+import { fetchJson } from "./api.js";
+import { parseWorkoutsWithZod } from "./parse.ts";
+import './parse.ts';
 
 // querySelector med ett id ger Element | null. as lovar vilket slags element det är,
 // och if-satsen tar hand om null. instanceof hade kontrollerat på riktigt, men det är inte dagens fokus.
@@ -19,14 +22,28 @@ const minutesInput = document.querySelector('#minutes') as HTMLInputElement | nu
 const dateInput = document.querySelector('#date') as HTMLInputElement | null;
 const filter = document.querySelector('#filter') as HTMLSelectElement | null;
 const list = document.querySelector('#workout-list') as HTMLUListElement | null;
+const status = document.querySelector('#status') as HTMLParagraphElement | null;
 const summary = document.querySelector('#summary') as HTMLParagraphElement | null;
 
-if (!form || !typeInput || !minutesInput || !dateInput || !filter || !list || !summary) {
+if (!form || !typeInput || !minutesInput || !dateInput || !filter || !list || !summary || !status) {
   throw new Error('Hittar inte alla element i index.html');
 }
 
 // Steg 1: hämta passen från /workouts.json i stället för att börja med en tom lista.
 let workouts: Workout[] = [];
+
+const loadWorkouts = async (): Promise<void> => {
+  status.textContent = 'Laddar träningspassen...';
+   try {
+  workouts = await fetchJson('/workouts.json', parseWorkoutsWithZod);
+  status.textContent = `${workouts.length} träningspass laddades.`;
+  update();
+    } catch (error) {
+      if (error instanceof Error){
+    status.textContent = `Kunde inte ladda träningspassen: ${error.message}`;
+    }
+   }
+};
 
 const update = (): void => {
   const visible = filterByType(workouts, filter.value as Filter);
@@ -55,4 +72,4 @@ form.addEventListener('submit', (event) => {
 
 filter.addEventListener('change', update);
 
-update();
+loadWorkouts();
